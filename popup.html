@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { width: 280px; padding: 14px; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yt); }
+    .block-card { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="dot"></span>
+    <h1>YouTube Declutter</h1>
+  </header>
+
+  <div class="card block-card">
+    <label class="toggle-row">
+      <span><strong>Bloquear YouTube</strong></span>
+      <span class="switch"><input type="checkbox" id="blockAll" /><span class="slider"></span></span>
+    </label>
+    <p class="muted">Te manda a una pantalla de bloqueo al entrar a YouTube.</p>
+  </div>
+
+  <div class="card">
+    <label class="toggle-row">
+      <span>Ocultar feed de inicio</span>
+      <span class="switch"><input type="checkbox" id="hideHomeFeed" /><span class="slider"></span></span>
+    </label>
+    <hr class="sep" />
+    <label class="toggle-row">
+      <span>Ocultar recomendaciones</span>
+      <span class="switch"><input type="checkbox" id="hideRecommendations" /><span class="slider"></span></span>
+    </label>
+    <hr class="sep" />
+    <label class="toggle-row">
+      <span>Ocultar Shorts</span>
+      <span class="switch"><input type="checkbox" id="hideShorts" /><span class="slider"></span></span>
+    </label>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

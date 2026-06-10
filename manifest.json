@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Declutter",
+  "version": "3.3",
+  "description": "YouTube sin distracciones: bloquea YouTube por completo u oculta el feed de inicio, las recomendaciones y los Shorts.",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Declutter"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
