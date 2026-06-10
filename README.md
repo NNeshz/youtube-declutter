@@ -90,6 +90,22 @@ El bloqueo usa una regla dinámica de `declarativeNetRequest` que redirige toda 
 
 ---
 
+## Pruebas
+
+El proyecto incluye tests con el runner nativo de Node (`node --test`); la única dependencia de desarrollo es [`jsdom`](https://github.com/jsdom/jsdom), para simular el DOM. **No afecta a la extensión**: lo que se carga en Chrome sigue sin dependencias ni build.
+
+```bash
+npm install   # instala jsdom (solo desarrollo)
+npm test      # corre todos los tests
+```
+
+- `npm run test:watch` — re-ejecuta al guardar.
+- `npm run test:coverage` — informe de cobertura.
+
+Cada script se carga en un sandbox aislado con un `chrome` y un DOM falsos, **sin modificar el código fuente**. Se cubren la regla de red de `background.js`, el ocultado por CSS de `content.js`, los interruptores de `popup.js`, el botón de `blocked.js` y la validez de `manifest.json`.
+
+---
+
 ## Limitaciones
 
 - El ocultado de elementos (feed, recomendaciones, Shorts) depende de la estructura HTML de YouTube; si YouTube cambia su interfaz, puede hacer falta ajustar los selectores en `content.js`.
